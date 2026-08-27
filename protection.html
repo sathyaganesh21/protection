@@ -1,0 +1,799 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Eye Protection</title>
+
+    <style>
+
+        /* ---------- GENERAL STYLING ---------- */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4fbff;
+            color: #17324d;
+            line-height: 1.6;
+            transition: 0.3s;
+        }
+
+        /* ---------- NAVIGATION ---------- */
+
+        header {
+            background: #087ea4;
+            color: white;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #d9f7ff;
+        }
+
+        #darkBtn {
+            border: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            background: white;
+            color: #087ea4;
+        }
+
+        /* ---------- HOME ---------- */
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 8%;
+            gap: 40px;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            color: #087ea4;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            margin-bottom: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #087ea4;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 25px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .button:hover {
+            background: #05627f;
+        }
+
+        .eye-icon {
+            font-size: 180px;
+            text-align: center;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        /* ---------- SECTIONS ---------- */
+
+        section {
+            padding: 70px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 34px;
+            color: #087ea4;
+        }
+
+        .section-title p {
+            margin-top: 8px;
+        }
+
+        /* ---------- CARDS ---------- */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #087ea4;
+        }
+
+        /* ---------- GLASSES ---------- */
+
+        .glasses {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .glasses-card {
+            background: white;
+            text-align: center;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .glasses-image {
+            height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 90px;
+            margin-bottom: 15px;
+        }
+
+        /* ---------- WARNING ---------- */
+
+        .warning-box {
+            background: #fff3f3;
+            border-left: 6px solid #e74c3c;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .warning-box li {
+            margin: 10px 0;
+        }
+
+        /* ---------- TIMER ---------- */
+
+        .timer-box {
+            max-width: 500px;
+            margin: auto;
+            text-align: center;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        #timer {
+            font-size: 55px;
+            font-weight: bold;
+            color: #087ea4;
+            margin: 20px;
+        }
+
+        /* ---------- CHECKLIST ---------- */
+
+        .checklist {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .check-item {
+            margin: 15px 0;
+            font-size: 17px;
+        }
+
+        .score {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #087ea4;
+        }
+
+        /* ---------- FOOTER ---------- */
+
+        footer {
+            background: #087ea4;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        /* ---------- DARK MODE ---------- */
+
+        body.dark {
+            background: #14232e;
+            color: #f1f1f1;
+        }
+
+        body.dark .card,
+        body.dark .glasses-card,
+        body.dark .timer-box,
+        body.dark .checklist {
+            background: #203746;
+            color: white;
+        }
+
+        body.dark .warning-box {
+            background: #3a2929;
+        }
+
+        body.dark .hero h1,
+        body.dark .section-title h2,
+        body.dark .card h3 {
+            color: #5edcff;
+        }
+
+        /* ---------- MOBILE ---------- */
+
+        @media (max-width: 800px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .cards,
+            .glasses {
+                grid-template-columns: 1fr;
+            }
+
+            .eye-icon {
+                font-size: 120px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ---------- HEADER ---------- -->
+
+    <header>
+
+        <div class="logo">
+            👁️ EyeCare
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#tips">Eye Care Tips</a>
+            <a href="#glasses">Glasses Guide</a>
+            <a href="#warning">Warning Signs</a>
+
+            <button id="darkBtn" onclick="toggleDarkMode()">
+                🌙
+            </button>
+        </nav>
+
+    </header>
+
+
+    <!-- ---------- HOME ---------- -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+
+            <h1>Protect Your Eyes, Protect Your Vision</h1>
+
+            <p>
+                Your eyes are one of the most important parts of your body.
+                Learn simple and effective ways to keep your eyes healthy
+                in your daily life.
+            </p>
+
+            <a href="#tips" class="button">
+                Explore Eye Care
+            </a>
+
+        </div>
+
+        <div class="eye-icon">
+            👁️
+        </div>
+
+    </section>
+
+
+    <!-- ---------- EYE CARE TIPS ---------- -->
+
+    <section id="tips">
+
+        <div class="section-title">
+
+            <h2>👁️ Eye Care Tips</h2>
+
+            <p>
+                Follow these simple habits to maintain healthy eyes.
+            </p>
+
+        </div>
+
+
+        <div class="cards">
+
+            <div class="card">
+
+                <div class="card-icon">💻</div>
+
+                <h3>20-20-20 Rule</h3>
+
+                <p>
+                    Every 20 minutes, look at something about 20 feet away
+                    for at least 20 seconds.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">💡</div>
+
+                <h3>Good Lighting</h3>
+
+                <p>
+                    Use proper lighting while reading or using computers
+                    to reduce unnecessary eye strain.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">🥕</div>
+
+                <h3>Healthy Food</h3>
+
+                <p>
+                    Include vegetables, fruits and other nutritious foods
+                    in your balanced diet.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">😴</div>
+
+                <h3>Enough Sleep</h3>
+
+                <p>
+                    Give your eyes enough rest by maintaining a regular
+                    and healthy sleep schedule.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">🕶️</div>
+
+                <h3>Protective Glasses</h3>
+
+                <p>
+                    Wear suitable protective eyewear during activities
+                    where your eyes may be exposed to dust or injury.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">💧</div>
+
+                <h3>Stay Hydrated</h3>
+
+                <p>
+                    Drink enough water throughout the day to support
+                    overall body and eye comfort.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ---------- GLASSES GUIDE ---------- -->
+
+    <section id="glasses">
+
+        <div class="section-title">
+
+            <h2>👓 Glasses Guide</h2>
+
+            <p>
+                Different frame shapes can suit different face shapes.
+            </p>
+
+        </div>
+
+
+        <div class="glasses">
+
+            <div class="glasses-card">
+
+                <div class="glasses-image">
+                    👓
+                </div>
+
+                <h3>Round Frames</h3>
+
+                <p>
+                    Round frames provide a soft and classic appearance.
+                </p>
+
+            </div>
+
+
+            <div class="glasses-card">
+
+                <div class="glasses-image">
+                    🕶️
+                </div>
+
+                <h3>Square Frames</h3>
+
+                <p>
+                    Square frames have a bold and structured appearance.
+                </p>
+
+            </div>
+
+
+            <div class="glasses-card">
+
+                <div class="glasses-image">
+                    👓
+                </div>
+
+                <h3>Rectangle Frames</h3>
+
+                <p>
+                    Rectangle frames provide a simple and modern look.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ---------- WARNING SIGNS ---------- -->
+
+    <section id="warning">
+
+        <div class="section-title">
+
+            <h2>🚨 Warning Signs</h2>
+
+            <p>
+                Pay attention to changes or discomfort in your eyes.
+            </p>
+
+        </div>
+
+
+        <div class="warning-box">
+
+            <ul>
+
+                <li>Frequent eye strain</li>
+
+                <li>Dry or irritated eyes</li>
+
+                <li>Blurred vision</li>
+
+                <li>Persistent redness</li>
+
+                <li>Frequent headaches while using screens</li>
+
+                <li>Difficulty seeing clearly</li>
+
+            </ul>
+
+            <br>
+
+            <strong>
+                If you experience persistent or severe eye problems,
+                consult a qualified eye-care professional.
+            </strong>
+
+        </div>
+
+    </section>
+
+
+    <!-- ---------- 20-20-20 TIMER ---------- -->
+
+    <section>
+
+        <div class="section-title">
+
+            <h2>⏱️ Eye Break Timer</h2>
+
+            <p>
+                Use this timer to remember your eye breaks.
+            </p>
+
+        </div>
+
+
+        <div class="timer-box">
+
+            <h3>20-20-20 Reminder</h3>
+
+            <div id="timer">
+                20:00
+            </div>
+
+            <button class="button" onclick="startTimer()">
+                Start Timer
+            </button>
+
+            <button class="button" onclick="resetTimer()">
+                Reset
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ---------- DAILY CHECKLIST ---------- -->
+
+    <section>
+
+        <div class="section-title">
+
+            <h2>✅ Daily Eye-Care Checklist</h2>
+
+            <p>
+                Check the habits you followed today.
+            </p>
+
+        </div>
+
+
+        <div class="checklist">
+
+            <div class="check-item">
+                <input type="checkbox" onchange="calculateScore()">
+                I took regular screen breaks.
+            </div>
+
+            <div class="check-item">
+                <input type="checkbox" onchange="calculateScore()">
+                I used proper lighting.
+            </div>
+
+            <div class="check-item">
+                <input type="checkbox" onchange="calculateScore()">
+                I drank enough water.
+            </div>
+
+            <div class="check-item">
+                <input type="checkbox" onchange="calculateScore()">
+                I got enough rest.
+            </div>
+
+            <div class="check-item">
+                <input type="checkbox" onchange="calculateScore()">
+                I avoided unnecessary eye rubbing.
+            </div>
+
+            <div class="score" id="score">
+                Eye-Care Score: 0 / 5
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ---------- FOOTER ---------- -->
+
+    <footer>
+
+        <p>
+            👁️ EyeCare | Protect Your Vision, Protect Your Future
+        </p>
+
+        <p>
+            Educational website for eye-care awareness.
+        </p>
+
+    </footer>
+
+
+    <!-- ---------- JAVASCRIPT ---------- -->
+
+    <script>
+
+        /* ---------- DARK MODE ---------- */
+
+        function toggleDarkMode() {
+
+            document.body.classList.toggle("dark");
+
+        }
+
+
+        /* ---------- TIMER ---------- */
+
+        let time = 20 * 60;
+
+        let timerInterval;
+
+
+        function startTimer() {
+
+            clearInterval(timerInterval);
+
+            timerInterval = setInterval(function() {
+
+                let minutes = Math.floor(time / 60);
+
+                let seconds = time % 60;
+
+                if (seconds < 10) {
+                    seconds = "0" + seconds;
+                }
+
+                document.getElementById("timer").innerHTML =
+                    minutes + ":" + seconds;
+
+                if (time <= 0) {
+
+                    clearInterval(timerInterval);
+
+                    alert("👁️ Time for an eye break! Look away from the screen.");
+
+                    time = 20 * 60;
+
+                }
+
+                time--;
+
+            }, 1000);
+
+        }
+
+
+        function resetTimer() {
+
+            clearInterval(timerInterval);
+
+            time = 20 * 60;
+
+            document.getElementById("timer").innerHTML = "20:00";
+
+        }
+
+
+        /* ---------- CHECKLIST SCORE ---------- */
+
+        function calculateScore() {
+
+            let checkboxes =
+                document.querySelectorAll(".check-item input");
+
+            let score = 0;
+
+            checkboxes.forEach(function(box) {
+
+                if (box.checked) {
+                    score++;
+                }
+
+            });
+
+            document.getElementById("score").innerHTML =
+                "Eye-Care Score: " + score + " / 5";
+
+        }
+
+    </script>
+
+</body>
+</html>
+```
